@@ -1,0 +1,32 @@
+name: add-assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/add-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch script and audio
+        run: |
+          mkdir -p scripts reference samples
+          curl -fsSL --max-time 120 -o scripts/voxcpm_say.py https://raw.githubusercontent.com/x-half/voice-clone-tts/main/scripts/voxcpm_say.py
+          curl -fsSL --max-time 120 -o reference/ref.mp3 "https://aka.doubaocdn.com/s/hnkGW8VOVs"
+          curl -fsSL --max-time 120 -o samples/hello.mp3 "https://aka.doubaocdn.com/s/eGQFWIhxXR"
+          curl -fsSL --max-time 120 -o samples/love_soft.mp3 "https://aka.doubaocdn.com/s/aS3nXPK7eq"
+          ls -la scripts reference samples
+          file scripts/voxcpm_say.py reference/ref.mp3 samples/hello.mp3 samples/love_soft.mp3
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/voxcpm_say.py reference/ref.mp3 samples/hello.mp3 samples/love_soft.mp3
+          git diff --cached --quiet || git commit -m "Add voice clone script, reference audio, and generated samples"
+          git push
