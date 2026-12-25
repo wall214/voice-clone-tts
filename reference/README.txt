@@ -1,3 +1,3 @@
-reference/ref.mp3.b64 是参考音频（base64 编码的 MP3）。
-用 `python3 tools/decode_audio.py reference/ref.mp3.b64 reference/ref.wav` 解码为 WAV 后即可用于 scripts/voxcpm_say.py。
+reference/ref.mp3 为参考音频（5.3 秒，日文语音）。
+建议用 ffmpeg 转为 WAV 后使用：ffmpeg -i reference/ref.mp3 -ar 24000 reference/ref.wav
 原话文本见 prompt.txt。
